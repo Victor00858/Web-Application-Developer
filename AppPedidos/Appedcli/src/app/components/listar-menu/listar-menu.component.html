@@ -1,0 +1,42 @@
+<div class='container mt-5'>
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="card">
+                <div class="card-body text-center">
+                    <span class="titulo">LISTADO DEL MENÚ</span>
+                    <button class="btn btn-success float-end" routerLink="/crear-menu">NUEVO</button>
+                    <table *ngIf="listMenus.length > 0" class="table table-striped mt=3">
+                        <thead>
+                          <tr>
+                            <th scope="col">Id</th>
+                            <th scope="col">Proteina</th>
+                            <th scope="col">Carbohidrato</th>
+                            <th scope="col">Ensalada</th>
+                            <th scope="col">Sopa</th>
+                            <th scope="col">Bebida</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col"></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let menu of listMenus">
+                            <td>{{ menu.id }}</td>
+                            <td>{{ menu.proteina }}</td>
+                            <td>{{ menu.carbohidrato }}</td>
+                            <td>{{ menu.ensalada }}</td>
+                            <td>{{ menu.sopa }}</td>
+                            <td>{{ menu.bebida }}</td>
+                            <td>{{ menu.precio }}</td>
+                            <td>
+                                <i [routerLink]="['/editar-menu',menu._id]" class="far fa-edit text-primary"></i>
+                                <i (click)="eliminarMenu(menu._id)" class="fas fa-trash text-danger"></i>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <h5 style="text-align: start; margin-top: 10px;" *ngIf="listMenus.length==0">No hay Menú para mostrar</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

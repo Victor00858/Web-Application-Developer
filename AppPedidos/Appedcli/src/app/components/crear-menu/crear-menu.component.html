@@ -1,0 +1,66 @@
+<div class='container mt-5'>
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <span class="titulo">{{ titulo | uppercase }}</span>
+                    <form class="mt-3" [formGroup]="menuForm" (ngSubmit)="agregarMenu()">
+                        <div class="mb-3">
+                            <input type="number" formControlName="id" class="form-control form-control-lg" placeholder="Id">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','id') && menuForm.get('id')?.touched">
+                                <span>El Id del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" formControlName="proteina" class="form-control form-control-lg" placeholder="Proteina">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','proteina') && menuForm.get('proteina')?.touched">
+                                <span>La Proteina del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" formControlName="carbohidrato" class="form-control form-control-lg" placeholder="Carbohidrato">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','carbohidrato') && menuForm.get('carbohidrato')?.touched">
+                                <span>El Carbohidrato del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" formControlName="ensalada" class="form-control form-control-lg" placeholder="Ensalada">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','emsalada') && menuForm.get('ensalada')?.touched">
+                                <span>La Ensalada del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" formControlName="sopa" class="form-control form-control-lg" placeholder="Sopa">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','sopa') && menuForm.get('sopa')?.touched">
+                                <span>La Sopa del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" formControlName="bebida" class="form-control form-control-lg" placeholder="Bebida">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','bebida') && menuForm.get('bebida')?.touched">
+                                <span>La Bebida del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" formControlName="precio" class="form-control form-control-lg" placeholder="precio">
+                            <div class="text-danger"
+                                *ngIf="menuForm.hasError('required','precio') && menuForm.get('precio')?.touched">
+                                <span>El precio del menú <strong>es obligatorio</strong></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button routerLink="/" class="btn btn-secondary btn-lg float-start">VOLVER</button>
+                            <button type="submit" [disabled]="menuForm.invalid" class="btn btn-success btn-lg float-end">ACEPTAR</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
